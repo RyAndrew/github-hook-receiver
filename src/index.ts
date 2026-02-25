@@ -1,6 +1,7 @@
 import Fastify, { FastifyRequest } from "fastify";
 import formbody from "@fastify/formbody";
 import { config } from "./config";
+import { initDb } from "./lib/db";
 import { webhookRoute } from "./routes/webhook";
 
 const fastify = Fastify({
@@ -30,6 +31,8 @@ fastify.get("/health", async () => ({ status: "ok" }));
 
 const start = async () => {
   try {
+    await initDb();
+    fastify.log.info(`Database ready at ${config.DB_PATH}`);
     await fastify.listen({ port: config.PORT, host: "0.0.0.0" });
   } catch (err) {
     fastify.log.error(err);

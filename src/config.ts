@@ -2,23 +2,22 @@ import "dotenv/config";
 import { z } from "zod";
 
 const envSchema = z.object({
-  PORT: z.coerce.number().int().min(1).max(65535).default(3000),
+  PORT: z.coerce.number().int().min(1).max(65535),
 
-  WEBHOOK_SECRET: z.string().min(1, "WEBHOOK_SECRET is required"),
+  WEBHOOK_SECRET: z.string().min(1),
 
-  SSH_HOST: z.string().min(1, "SSH_HOST is required"),
-  SSH_PORT: z.coerce.number().int().min(1).max(65535).default(22),
-  SSH_USER: z.string().min(1, "SSH_USER is required"),
-  SSH_PRIVATE_KEY_PATH: z.string().min(1, "SSH_PRIVATE_KEY_PATH is required"),
-  SSH_TIMEOUT_MS: z.coerce.number().int().positive().default(30_000),
+  SSH_HOST: z.string().min(1),
+  SSH_PORT: z.coerce.number().int().min(1).max(65535),
+  SSH_USER: z.string().min(1),
+  SSH_PRIVATE_KEY_PATH: z.string().min(1),
+  SSH_TIMEOUT_MS: z.coerce.number().int().positive(),
 
-  DEPLOY_COMMAND: z.string().min(1, "DEPLOY_COMMAND is required"),
-  DEPLOY_BRANCH: z.string().default("refs/heads/main"),
+  DEPLOY_COMMAND: z.string().min(1),
+  DEPLOY_BRANCH: z.string().min(1),
 
-  ASYNC_DEPLOY: z
-    .enum(["true", "false"])
-    .transform((v) => v === "true")
-    .default("true"),
+  ASYNC_DEPLOY: z.enum(["true", "false"]).transform((v) => v === "true"),
+
+  DB_PATH: z.string().min(1),
 });
 
 const parsed = envSchema.safeParse(process.env);
